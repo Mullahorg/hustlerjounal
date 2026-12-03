@@ -15,3 +15,4 @@
 - Preserve router-derived sitemap decisions and public-source pagination, so maps never silently omit later batches.
 - Resolve legacy seed cover references through bundled WebP assets, including Markdown body images.
 - Never claim newsletter delivery before a verified sender and send adapter exist.
+- Keep contributor discovery on `/team` and reuse `/authors/$slug` for each public portfolio, avoiding duplicated profile data.

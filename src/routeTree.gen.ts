@@ -29,6 +29,7 @@ import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoriesRouteImport } from './routes/stories'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as TopicsRouteImport } from './routes/topics'
 import { Route as UpdatesRouteImport } from './routes/updates'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
@@ -168,6 +169,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const StoriesRoute = StoriesRouteImport.update({
   id: '/stories',
   path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TopicsRoute = TopicsRouteImport.update({
@@ -403,6 +409,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stories': typeof StoriesRoute
+  '/team': typeof TeamRoute
   '/topics': typeof TopicsRoute
   '/updates': typeof UpdatesRoute
   '/account': typeof AuthenticatedAccountRoute
@@ -465,6 +472,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stories': typeof StoriesRoute
+  '/team': typeof TeamRoute
   '/topics': typeof TopicsRoute
   '/updates': typeof UpdatesRoute
   '/account': typeof AuthenticatedAccountRoute
@@ -529,6 +537,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stories': typeof StoriesRoute
+  '/team': typeof TeamRoute
   '/topics': typeof TopicsRoute
   '/updates': typeof UpdatesRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
@@ -593,6 +602,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/stories'
+    | '/team'
     | '/topics'
     | '/updates'
     | '/account'
@@ -655,6 +665,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/stories'
+    | '/team'
     | '/topics'
     | '/updates'
     | '/account'
@@ -718,6 +729,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/sitemap.xml'
     | '/stories'
+    | '/team'
     | '/topics'
     | '/updates'
     | '/_authenticated/account'
@@ -782,6 +794,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoriesRoute: typeof StoriesRoute
+  TeamRoute: typeof TeamRoute
   TopicsRoute: typeof TopicsRoute
   UpdatesRoute: typeof UpdatesRoute
   AuthorsSlugRoute: typeof AuthorsSlugRoute
@@ -954,6 +967,13 @@ declare module '@tanstack/react-router' {
       path: '/stories'
       fullPath: '/stories'
       preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/topics': {
@@ -1309,6 +1329,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoriesRoute: StoriesRoute,
+  TeamRoute: TeamRoute,
   TopicsRoute: TopicsRoute,
   UpdatesRoute: UpdatesRoute,
   AuthorsSlugRoute: AuthorsSlugRoute,

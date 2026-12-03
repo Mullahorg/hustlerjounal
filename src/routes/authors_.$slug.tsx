@@ -1,4 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getAuthorBySlug, listPostsByAuthor } from "@/lib/server/content.functions";
 import { ArticleCardTyped } from "@/components/content/article-card";
 import { EmptyState } from "@/components/content/section";
@@ -21,6 +23,7 @@ export const Route = createFileRoute("/authors_/$slug")({
       { property: "og:title", content: loaderData?.author.name ?? "Author" },
       { property: "og:description", content: loaderData?.author.bio ?? "" },
       { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AuthorPage,
@@ -32,18 +35,29 @@ export const Route = createFileRoute("/authors_/$slug")({
 
 function AuthorPage() {
   const { author, posts } = Route.useLoaderData();
-  const initials = author.name.split(" ").map((p) => p[0]).slice(0, 2).join("");
+  const initials = author.name
+    .split(/\s+/)
+    .map((part) => part.slice(0, 1))
+    .join("")
+    .slice(0, 2);
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 lg:py-14">
+      <Link
+        to="/team"
+        className="mb-7 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline-offset-4 hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" aria-hidden />
+        All contributors
+      </Link>
       <header className="flex items-start gap-5">
-        <span
-          aria-hidden
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-xl font-extrabold text-primary-foreground"
-        >
-          {initials}
-        </span>
+        <Avatar className="h-16 w-16 shrink-0 border border-border">
+          {author.avatarUrl ? <AvatarImage src={author.avatarUrl} alt={author.name} /> : null}
+          <AvatarFallback className="bg-primary-soft text-xl font-extrabold text-primary">
+            {initials}
+          </AvatarFallback>
+        </Avatar>
         <div>
-          <p className="eyebrow">Author</p>
+          <p className="eyebrow">Contributor profile</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-normal md:text-4xl">{author.name}</h1>
           {author.roleTitle && <p className="mt-0.5 font-semibold text-muted-foreground">{author.roleTitle}</p>}
           {author.bio && <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">{author.bio}</p>}
@@ -58,7 +72,10 @@ function AuthorPage() {
           />
         ) : (
           <>
-            <h2 className="text-xl font-bold tracking-normal">Published articles ({posts.length})</h2>
+            <p className="eyebrow">Portfolio</p>
+            <h2 className="mt-1 text-xl font-bold tracking-normal">
+              Published work ({posts.length})
+            </h2>
             <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((p) => (
                 <ArticleCardTyped key={p.id} post={p} />

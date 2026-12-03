@@ -21,6 +21,7 @@ const columns = [
       { label: "Contact", to: "/contact" },
       { label: "Newsletter", to: "/newsletter" },
       { label: "About", to: "/about" },
+      { label: "Team", to: "/team" },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
@@ -20,27 +21,6 @@ export const Route = createFileRoute("/about")({
   }),
   component: AboutPage,
 });
-
-const TEAM = [
-  {
-    name: "Amina Wanjiru",
-    role: "Senior Editor",
-    to: "/authors/amina-wanjiru",
-    bio: "Leads the newsroom. Eight years covering small business and work in East Africa.",
-  },
-  {
-    name: "David Otieno",
-    role: "Staff Writer",
-    to: "/authors/david-otieno",
-    bio: "Writes the guides. Trained as an electrical engineer and ran his own repair shop in Kisumu.",
-  },
-  {
-    name: "Grace Mutua",
-    role: "Platform Reporter",
-    to: "/authors/grace-mutua",
-    bio: "Covers the platform. Interviews workers and buyers every week so we report what actually happens.",
-  },
-];
 
 function AboutPage() {
   return (
@@ -75,22 +55,23 @@ function AboutPage() {
         </p>
       </div>
 
-      <section className="mt-12" aria-labelledby="team-heading">
-        <h2 id="team-heading" className="text-2xl font-bold tracking-normal">
-          The newsroom
-        </h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          {TEAM.map((m) => (
-            <Link
-              key={m.to}
-              to={m.to}
-              className="rounded-2xl border border-border bg-card p-5 card-interactive"
-            >
-              <p className="font-bold">{m.name}</p>
-              <p className="text-base font-semibold text-muted-foreground">{m.role}</p>
-              <p className="mt-2 text-base leading-relaxed text-muted-foreground">{m.bio}</p>
-            </Link>
-          ))}
+      <section className="mt-12 border-t border-border pt-8" aria-labelledby="team-heading">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="team-heading" className="text-2xl font-bold tracking-normal">
+              The newsroom
+            </h2>
+            <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Meet the contributors and explore their biographies and published work.
+            </p>
+          </div>
+          <Link
+            to="/team"
+            className="inline-flex min-h-11 items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+          >
+            Meet the team
+            <ArrowRight className="h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </section>
     </div>

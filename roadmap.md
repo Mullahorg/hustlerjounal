@@ -1,7 +1,7 @@
 # Hustler Journal roadmap
 
 ## Current request
-- [ ] Add a public Team directory and connect contributor portfolio profiles from About and footer navigation.
+- [x] Add a public Team directory and connect contributor portfolio profiles from About and footer navigation.
 
 ## Verified core repairs
 - [x] Build, nested route and hydration repairs.
