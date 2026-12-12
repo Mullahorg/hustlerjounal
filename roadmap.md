@@ -2,6 +2,7 @@
 
 ## Current request
 - [x] Add a public Team directory and connect contributor portfolio profiles from About and footer navigation.
+- [ ] Repair secure super-admin role management and add articles across all 12 categories; publish evergreen practical guides, leave fact-dependent work as drafts.
 
 ## Verified core repairs
 - [x] Build, nested route and hydration repairs.
